@@ -9,7 +9,7 @@ echo "── tools"
 for t in bash git python3; do command -v "$t" >/dev/null && pass "$t" || fail "$t missing"; done
 if command -v claude >/dev/null; then pass "claude CLI"; elif command -v codex >/dev/null; then pass "codex CLI"; else fail "no engine: install Claude Code or Codex CLI"; fi
 echo "── files"
-for f in MISSION.md COMPANY.md RULES.md ENVIRONMENT.md agents/TEAM.md knowledge/KNOWLEDGE-MAP.md policies/autonomy.md policies/model-routing.md connectors/README.md schedule/jobs.conf; do [ -f "$f" ] && pass "$f" || fail "$f missing"; done
+for f in MISSION.md COMPANY.md RULES.md ENVIRONMENT.md agents/TEAM.md knowledge/KNOWLEDGE-MAP.md policies/autonomy.md policies/model-routing.md connectors/README.md schedule/jobs.conf scripts/hocs.sh playbooks/hocs-review.md; do [ -f "$f" ] && pass "$f" || fail "$f missing"; done
 [ -f .env ] && pass ".env present" || warn ".env missing (cp .env.example .env)"
 n="$(grep -c 'TODO' COMPANY.md 2>/dev/null || echo 0)"; [ "$n" -gt 0 ] && warn "COMPANY.md still has $n TODO — the chief of staff will ask" || pass "COMPANY.md has no TODO"
 echo "── roster"

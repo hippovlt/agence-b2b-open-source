@@ -50,6 +50,13 @@ case "$CMD" in
   set)
     SUBJECT="${1:?usage: set \"<subject>\" \"<detail>\" <STATUS> [who]}"; DETAIL="${2:?detail required}"; ST="${3:?status required}"; WHO="${4:-}"
     case "$ST" in DECIDED|PENDING|IN-PROGRESS|DONE|PARKED) ;; *) echo "invalid status: $ST (DECIDED|PENDING|IN-PROGRESS|DONE|PARKED)" >&2; exit 1;; esac
+    # A directly confirmed founder decision is recorded immediately. Agents cannot use founder→ unless explicitly instructed.
+    # An agent-authored substantive decision or execution step requires an independent current GO.
+    case "$ST" in
+      DECIDED) case "$WHO" in founder→*) ;; *) bash scripts/hocs.sh check "decision:$SUBJECT" plan "$DETAIL" ;; esac ;;
+      IN-PROGRESS) bash scripts/hocs.sh check "decision:$SUBJECT" plan "$DETAIL" ;;
+      DONE) bash scripts/hocs.sh check "decision:$SUBJECT" delivery "$DETAIL" ;;
+    esac
     lock_take "$LOCKD"; trap 'lock_drop "$LOCKD"' EXIT
     printf '{"subject":%s,"detail":%s,"status":"%s","who":%s,"ts":"%s"}\n' \
       "$(json_str "$SUBJECT")" "$(json_str "$DETAIL")" "$ST" "$(json_str "$WHO")" "$(now_iso)" >> "$STORE"

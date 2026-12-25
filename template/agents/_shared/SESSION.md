@@ -20,3 +20,5 @@ At the start of EVERY session in an agent folder:
     `../../logs/<you>/<date>.jsonl`. No log = the run did not exist.
 
 Work in the execution plane never happens here (E1/E2): locate it, trace it, clean it up.
+
+Mandatory R12: before any substantive agent decision or action, obtain a recorded plan GO from independent HOCS; before saying done, obtain delivery GO on the exact artifact. See playbooks/hocs-review.md, located at the OS root. HOCS never replaces founder approval. The review agent does not review itself.

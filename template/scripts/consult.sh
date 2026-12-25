@@ -7,7 +7,7 @@ set -euo pipefail
 AGENT="${1:?usage: consult.sh <agent> \"question\"}"; Q="${2:?question missing}"
 require_agent "$AGENT"
 ENGINE="${COMPANY_OS_ENGINE:-claude}"; MODEL="${COMPANY_OS_MODEL_HIGH:-${COMPANY_OS_MODEL:-}}"
-[ "$AGENT" = reviewer ] && MODEL="${COMPANY_OS_MODEL_AUDIT:-$MODEL}"
+{ [ "$AGENT" = reviewer ] || [ "$AGENT" = hocs ]; } && MODEL="${COMPANY_OS_MODEL_AUDIT:-$MODEL}"
 mkdir -p "logs/$AGENT"
 read -r -d '' PROMPT <<EOF || true
 You are the agent '$AGENT' of this Company OS (role sheet: agents/$AGENT/AGENTS.md — read it, plus agents/TEAM.md,

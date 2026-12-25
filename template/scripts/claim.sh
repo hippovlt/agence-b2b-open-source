@@ -6,7 +6,7 @@
 #   claim.sh take "<scope>" "<agent>" ["notes"]   → takes a task. REFUSES (exit 3) if an OPEN
 #        claim has the same scope. Prints the open claims so you can spot a fuzzy duplicate.
 #        Last stdout line = the claim ID (contract for callers).
-#   claim.sh set <id> <STATUS> ["notes"]          → IN-PROGRESS · REVIEW · SHIPPED · DONE · RELEASED
+#   claim.sh set <id> <STATUS> [review revision]          → IN-PROGRESS · REVIEW · SHIPPED · DONE · RELEASED
 #   claim.sh list                                 → open claims
 #   claim.sh mine "<agent>"                       → your open claims
 #   claim.sh render                               → regenerate bus/claims.md
@@ -101,6 +101,10 @@ PY
     case "$ST" in IN-PROGRESS|REVIEW|SHIPPED|DONE|RELEASED) ;; *) echo "invalid status: $ST (IN-PROGRESS|REVIEW|SHIPPED|DONE|RELEASED)" >&2; exit 1;; esac
     lock_take "$LOCKD"; trap 'lock_drop "$LOCKD"' EXIT
     grep -q "\"id\":\"$ID\"" "$STORE" || { echo "unknown id: $ID" >&2; exit 1; }
+    case "$ST" in
+      IN-PROGRESS) bash scripts/hocs.sh check "claim:$ID" plan "$NOTES" ;;
+      SHIPPED|DONE) bash scripts/hocs.sh check "claim:$ID" delivery "$NOTES" ;;
+    esac
     AGENT="$(last_field "$ID" agent)"; SCOPE="$(last_field "$ID" scope)"   # keep the scope: current state = last event per id
     append "$ID" "$SCOPE" "$AGENT" "$ST" "$NOTES"
     render; lock_drop "$LOCKD"; trap - EXIT

@@ -15,3 +15,5 @@ decisions (`scripts/decision.sh set …`) and run agents (`scripts/run-agent.sh 
 Non-negotiable: claim before substantial work (R8), record decisions immediately (R9), one
 JSON log line per run (R5), no secret outside `.env` (E4), nothing irreversible without the
 tier allowing it (`policies/autonomy.md`).
+
+Mandatory R12: before any substantive agent decision or action, obtain a recorded plan GO from independent HOCS; before saying done, obtain delivery GO on the exact artifact. See playbooks/hocs-review.md, located at the OS root. HOCS never replaces founder approval. The review agent does not review itself.

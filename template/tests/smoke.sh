@@ -14,12 +14,30 @@ echo "── syntax"; for f in scripts/*.sh tests/*.sh; do t bash -n "$f"; done
 echo "── claims"
 ID="$(bash scripts/claim.sh take "smoke: task A" ops "test" 2>/dev/null | tail -1)"; [ -n "$ID" ] && echo "  ✅ take → $ID" || { echo "  ❌ take"; FAIL=1; }
 bash scripts/claim.sh take "smoke: task A" support >/dev/null 2>&1; rc=$?; [ "$rc" = 3 ] && echo "  ✅ duplicate refused (exit 3)" || { echo "  ❌ duplicate not refused (rc=$rc)"; FAIL=1; }
-t bash scripts/claim.sh set "$ID" IN-PROGRESS; t bash scripts/claim.sh set "$ID" DONE
+tn bash scripts/claim.sh set "$ID" IN-PROGRESS plan-v1
+tn bash scripts/hocs.sh record "claim:$ID" plan GO plan-v1 "self-review refused"
+t env COMPANY_OS_AGENT=hocs bash scripts/hocs.sh record "claim:$ID" plan GO plan-v1 "fictional checked proposal"
+tn bash scripts/claim.sh set "$ID" IN-PROGRESS plan-v2
+t bash scripts/claim.sh set "$ID" IN-PROGRESS plan-v1
+tn bash scripts/claim.sh set "$ID" DONE artifact-v1
+t env COMPANY_OS_AGENT=hocs bash scripts/hocs.sh record "claim:$ID" delivery GO artifact-v1 "fictional checked artifact"
+t env COMPANY_OS_AGENT=hocs bash scripts/hocs.sh record "claim:$ID" delivery NO-GO artifact-v1 "simulated regression"
+tn bash scripts/claim.sh set "$ID" DONE artifact-v1
+t env COMPANY_OS_AGENT=hocs bash scripts/hocs.sh record "claim:$ID" delivery GO artifact-v2 "fictional checked corrected artifact"
+tn bash scripts/claim.sh set "$ID" DONE artifact-v1
+t bash scripts/claim.sh set "$ID" DONE artifact-v2
 tn bash scripts/claim.sh set "$ID" BOGUS
 grep -q "smoke: task A" bus/claims.md && echo "  ✅ view rendered" || { echo "  ❌ view"; FAIL=1; }
 bash scripts/claim.sh take "smoke: task A" support >/dev/null 2>&1 && echo "  ✅ re-take after DONE allowed" || { echo "  ❌ re-take after DONE"; FAIL=1; }
 echo "── decisions"
 t bash scripts/decision.sh set "smoke pricing" "keep list price" DECIDED "founder→finance"
+tn bash scripts/decision.sh set "test agent decision" "version-one" DECIDED "sales"
+t env COMPANY_OS_AGENT=hocs bash scripts/hocs.sh record "decision:test agent decision" plan GO version-one "fictional independently checked decision"
+t bash scripts/decision.sh set "test agent decision" "version-one" DECIDED "sales"
+tn bash scripts/decision.sh set "test agent decision" "version-two" DECIDED "sales"
+tn bash scripts/decision.sh set "test agent decision" "artifact-one" DONE "sales"
+t env COMPANY_OS_AGENT=hocs bash scripts/hocs.sh record "decision:test agent decision" delivery GO artifact-one "fictional checked artifact"
+t bash scripts/decision.sh set "test agent decision" "artifact-one" DONE "sales"
 t bash scripts/decision.sh show "pricing"; tn bash scripts/decision.sh show "nothing-here"; tn bash scripts/decision.sh set x y BOGUS
 grep -q "smoke pricing" bus/DECISIONS.md && echo "  ✅ view rendered" || { echo "  ❌ view"; FAIL=1; }
 echo "── log / route / notify"
@@ -44,7 +62,7 @@ HEARTBEAT_NOW_EPOCH=$(date +%s) bash scripts/heartbeat.sh >/dev/null 2>&1
 grep -q "restart ops" logs/schedule/heartbeat.log && echo "  ✅ stale job restarted" || { echo "  ❌ stale job not restarted"; FAIL=1; }
 echo "── doctor (errors only fail)"; bash scripts/doctor.sh >/dev/null 2>&1; rc=$?; [ "$rc" = 0 ] && echo "  ✅ doctor" || echo "  ⚠️  doctor rc=$rc (engine/.env may be missing in CI — not fatal here)"
 echo "── agency roles and playbooks"
-for a in sales builder delivery account; do t test -f "agents/$a/AGENTS.md"; t test -d "bus/inbox/$a/done"; done
+for a in sales builder delivery account hocs; do t test -f "agents/$a/AGENTS.md"; t test -d "bus/inbox/$a/done"; done
 for p in playbooks/01-acquisition.md playbooks/02-sales.md playbooks/03-onboarding.md playbooks/04-build-deliver.md playbooks/05-retention.md examples/pipeline.csv; do t test -f "$p"; done
 echo "── secret guard"
 # fake credentials are BUILT at runtime so this file never contains a credential-like literal

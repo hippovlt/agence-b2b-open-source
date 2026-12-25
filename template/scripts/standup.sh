@@ -4,7 +4,7 @@ set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 DATE="$(today)"; mkdir -p "reports/daily/$DATE"
 for a in $(agents_list); do
-  case "$a" in chief-of-staff|reviewer) continue;; esac
+  case "$a" in chief-of-staff|reviewer|hocs) continue;; esac
   echo "→ daily report: $a"
   bash scripts/run-agent.sh "$a" --task "STANDUP: write your report of the day in reports/daily/$DATE/$a.md (done · found · waiting on the founder · cost). If a founder decision is needed, drop a message in bus/inbox/chief-of-staff/ and a PENDING row via decision.sh." "$@" || echo "  ⚠️  $a failed (rc=$?) — listed in the digest"
 done

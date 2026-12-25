@@ -67,7 +67,7 @@ Work it out before writing anything, then show a ten-line summary and ask for a 
    `TODO:` line, kept visible.
 2. **`MISSION.md`** — the why in the founder's words (quote them), the conviction, what it
    implies for every agent's decisions. Short. No corporate filler.
-3. **Roster** — 11 agency roles ship with the kit: CEO / chief-of-staff, CMO / growth, sales, builder, delivery, account, ops, support, finance, quality, reviewer. Keep stable runtime slugs; prune or extend only after confirming owner scope. Consult the template playbooks and map the sales/delivery handoffs. Do not copy real data into the public template.
+3. **Roster** — 12 agency roles ship with the kit: CEO / chief-of-staff, CMO / growth, sales, builder, delivery, account, ops, support, finance, quality, reviewer, hocs. Keep stable runtime slugs; prune or extend only after confirming owner scope. Consult the template playbooks and map the sales/delivery handoffs. Do not copy real data into the public template.
 4. **`agents/TEAM.md`** — the roster table with the one-line role and "when to consult" for
    each agent, in this company's vocabulary.
 5. **`RULES.md` R2** — the permissions table: for each agent, what it may read/write/do and
@@ -137,3 +137,6 @@ When you operate inside an OS, you are bound by its `RULES.md` like any agent: r
 
 ## 5. Agency-specific setup
 Read [agency workflow](docs/AGENCY-WORKFLOW.md) and [security](docs/SECURITY.md). In the installed workspace, use playbooks/ and fictional examples to test the pipeline before connecting CRM, billing, email, calendar or Drive. Human reviews all client-facing actions.
+
+## Independent HOCS gate
+Before a substantive agent decision or execution, require a recorded independent HOCS plan GO. Before completion require delivery GO on the actual revision. See template/playbooks/hocs-review.md. Do not auto-authorize T3 or claim a gate was passed without a real verdict.

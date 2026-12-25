@@ -18,6 +18,7 @@
 | **builder** | Builder / technical execution | Build scoped solutions in isolated execution workspaces rather than the control plane. | bus/inbox/builder/ |
 | **delivery** | Delivery / project management | Own delivery scope, dates, readiness, dependencies, and acceptance. | bus/inbox/delivery/ |
 | **account** | Account / customer success | Own onboarding, relationship health, handoff and outcome follow-up. | bus/inbox/account/ |
+| **hocs** | Independent Head of Common Sense | GO/NO-GO on substantive plans, actual delivery and evidence | bus/inbox/hocs/ |
 <!-- roster:end -->
 
 ## 🔒 CLAIM before working (anti-duplicate — RULES R8)
@@ -48,6 +49,9 @@ Two channels:
 - A consultation = an OPINION. The action stays with the asking agent (and its R2 permissions).
 - Loop forbidden: two agents bouncing a question twice → escalate **chief-of-staff**.
 - The chief of staff reads this file + every inbox at each standup: a blocked agent gets unblocked.
+
+## HOCS gate — mandatory independent decision review
+All consequential agent decisions and delivery claims require a current independent HOCS verdict. Reviewer is the technical specialist; HOCS checks common sense and the real artifact. Use the dedicated HOCS run, not a self-approval. See ../playbooks/hocs-review.md. Founder retains final T3 authority.
 
 ## Delegation with a trigger
 1. Write `bus/inbox/<agent>/<timestamp>-<you>-<subject>.md`.

@@ -30,6 +30,7 @@
 | **builder** | isolated local implementation, tests, change reports | production deployment, broaden permissions, access unapproved data |
 | **delivery** | plan milestones, acceptance and handoffs | alter commercial scope, deadlines or contracts unilaterally |
 | **account** | internal kickoff, health and renewal drafts | external sends, refunds, access changes or commitments |
+| **hocs** | independent plan and delivery verdicts; read actual evidence, record review | executing or fixing deliverables, self-review, overriding founder approval |
 | *(added agents)* | *(fill when you add one — see `docs/AGENTS-CATALOG.md`)* | |
 - Universal: **no write to a system of record outside your tier** (`policies/autonomy.md`).
   Secrets: NEVER display, log or commit a token — `.env` is gitignored and is the only home.
@@ -107,3 +108,6 @@ cost per ACCEPTED change, not per run. Standard: `knowledge/trusted/ops/loop-eng
 
 ## R11 — B2B handoffs
 A qualified opportunity, signed scope, onboarding checklist, accepted delivery and follow-up are separate gates. Never confuse a draft with an approved action. Client material is private by default. Keep the public kit and populated workspaces separate.
+
+## R12 — Mandatory HOCS review
+The HOCS independently reviews every substantive agent decision before action and every real deliverable before anyone says it is done. Take a claim, submit an exact proposal/version to HOCS, receive a recorded plan GO, execute within authorized scope, submit the actual deliverable version for delivery GO. The claim and decision CLI gates refuse missing, stale or NO-GO versions. A new revision needs a new review. A directly confirmed founder decision is recorded immediately; its implementation still requires applicable review. HOCS does not approve T3 actions on behalf of the founder. Simple reads, trivial clerical work, requests for review, or release of abandoned claims are exempt to avoid recursive loops. Do not self-approve or forge reviewer identity.

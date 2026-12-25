@@ -85,6 +85,7 @@ your-agency-os/
 │   ├── account/            onboarding, customer success, renewal
 │   ├── finance/            cash, invoices, receivables, runway — read-only, alerts
 │   ├── quality/            inspects what customers actually receive
+│   ├── hocs/               independent common-sense gate: actual proof, GO / NO-GO
 │   ├── reviewer/           the certainty gate: GO / DIG / SIMPLIFY / REJECT
 │   └── _template/          scaffold for the agents your business needs
 ├── bus/
@@ -161,7 +162,7 @@ Every rule below was added after a real failure in production. The full text is 
 
 ## Agency roster
 
-Eleven agents ship with the template. The original runtime IDs stay stable (chief-of-staff and growth map to CEO and CMO), so inboxes, routing and scheduled jobs remain compatible.
+Twelve agents ship with the template. The original runtime IDs stay stable (chief-of-staff and growth map to CEO and CMO), so inboxes, routing and scheduled jobs remain compatible.
 
 | Agent | Agency responsibility |
 |---|---|
@@ -176,8 +177,13 @@ Eleven agents ship with the template. The original runtime IDs stay stable (chie
 | Finance | Read-only financial monitoring, invoices, estimates |
 | Quality | Independent acceptance criteria and customer-facing checks |
 | Reviewer | Evidence-based GO / DIG / SIMPLIFY / REJECT |
+| HOCS | Mandatory independent GO / NO-GO on substantive decisions and actual delivered results |
 
 Start small. One person can own several roles. Additional role sheets: [catalog](docs/AGENTS-CATALOG.md).
+
+## Mandatory HOCS review
+
+Every substantive agent decision passes an independent Head of Common Sense review before execution. Before reporting completion, HOCS opens the real deliverable and checks its exact version against the request. The CLI blocks claim start/close and agent decision transitions lacking a current GO; founder authority and scoped tool permissions remain separate. [Review workflow](template/playbooks/hocs-review.md).
 
 ## The agency workflow
 

@@ -7,4 +7,4 @@ The installed playbooks/ directory is the repeatable workflow. One person may ow
 4. [Build and delivery](../template/playbooks/04-build-deliver.md): isolated work, tests, independent review, handover.
 5. [Account and retention](../template/playbooks/05-retention.md): outcomes, support, quality and follow-up.
 
-Use the [fictional sample](../template/examples/README.md) to walk through one project without any account credentials. CRM, project tool and calendar connectors are configurable pointers rather than bundled live connectors.
+Every substantive decision and final deliverable passes the [HOCS review](../template/playbooks/hocs-review.md) before execution or completion. Use the [fictional sample](../template/examples/README.md) to walk through one project without any account credentials. CRM, project tool and calendar connectors are configurable pointers rather than bundled live connectors.
