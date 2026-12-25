@@ -243,6 +243,6 @@ The reference runtime preserves the upstream registries, inboxes, local installa
 
 Issues and pull requests welcome: propose scoped role sheets, tests, connector patterns and repeatable playbooks. Use fictional examples.
 
-## License and origin
+## Rights
 
-MIT, see [LICENSE](LICENSE). Based on [Company OS](https://github.com/gquthier/company-os); see [NOTICE](NOTICE.md).
+This distribution includes an authorized adaptation of a third-party foundation. No blanket redistribution license is currently specified.

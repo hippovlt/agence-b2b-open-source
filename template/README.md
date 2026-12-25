@@ -18,7 +18,7 @@ bash scripts/standup.sh                        # reports + digest
 bash scripts/schedule.sh install               # run it unattended
 ```
 
-Built from the [Company OS](https://github.com/gquthier/company-os) template.
+Built from an adapted, authorized third-party foundation.
 
 ## Agency B2B extension
 Use the [playbooks](playbooks/README.md) and [fictional example](examples/README.md). Agents sales, builder, delivery and account are included. CEO and CMO retain slugs chief-of-staff and growth. Everything schedules off until owner opts in.
