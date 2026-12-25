@@ -1,0 +1,2 @@
+# Provenance
+This public B2B agency starter adapts [Company OS](https://github.com/gquthier/company-os), MIT, upstream commit 8870460f48d3037a4e24605bdd7218a119598e26. Its copyright and MIT license are retained in LICENSE. The agency-specific roles, playbooks, local demo and packaging are additions. No affiliation, endorsement, proprietary course material, private agency code, customer records or secrets are included.

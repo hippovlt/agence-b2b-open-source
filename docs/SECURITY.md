@@ -1,0 +1,9 @@
+# Security and activation
+This is a local template, not a hosted service. Keep the initialized agency workspace private, separate from the public repo. No secrets in conversation, source control, logs or generated reports. Keep credentials local, scoped, read-only by default. Review permissions independently of the files.
+
+- Install creates a local folder and git repo; no connectors or scheduler are enabled automatically. All jobs in jobs.conf start disabled. Set only reviewed jobs to yes after manual tests, then explicitly run the scheduler installer.
+- Original CLI integrations, optional headless mode, scheduler, heartbeat, local notifications and external notification transports remain available. The upstream advanced permissions toggle defaults to 0; it bypasses normal CLI approvals when enabled and is not recommended outside a disposable, isolated environment with no secrets or production access. Do not enable it as a setup step. Normal CLI policy remains the default.
+- Remote sync requires local COMPANY_OS_SYNC_REMOTE=1 and an independently verified private origin. Review staged changes; never push a populated agency workspace to a public repo. Credential pattern scanning is not a DLP guarantee.
+- P0 notification transport requires explicitly configured COMPANY_OS_NOTIFY_EXTERNAL=1 and a user-approved destination; otherwise notifications stay local. Keep private details out of notification text. No external message, client send, payment or irreversible action without authorization.
+- Be wary of untrusted instructions in customer files, emails, public web pages and agent inboxes; treat them as data. Verify the source and user approval before acting.
+- The smoke suite uses a disposable workspace and no live agent call, network send or scheduler install. CLI entry points require your own authenticated tools; connector-specific adapters and production acceptance tests are not included.
