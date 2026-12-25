@@ -243,6 +243,6 @@ The reference runtime preserves the upstream registries, inboxes, local installa
 
 Issues and pull requests welcome: propose scoped role sheets, tests, connector patterns and repeatable playbooks. Use fictional examples.
 
-## Rights
+## License
 
-This distribution includes an authorized adaptation of a third-party foundation. No blanket redistribution license is currently specified.
+MIT — see [LICENSE](LICENSE). The license covers this repository's original contributions and any third-party components expressly authorized for redistribution under its terms. Other incorporated material retains any applicable rights; inclusion does not claim original authorship.
